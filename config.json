@@ -1,0 +1,33 @@
+{
+  "model": {
+    "input_dim": 8,
+    "hidden_dims": [128, 64, 32],
+    "num_classes": 2,
+    "dropout_rates": [0.2, 0.2, 0.1]
+  },
+  "training": {
+    "learning_rate": 0.001,
+    "batch_size": 128,
+    "num_epochs": 50,
+    "optimizer": "adam",
+    "weight_decay": 1e-5,
+    "random_seed": 42,
+    "validation_split": 0.2,
+    "run_cross_validation": true,
+    "n_folds": 5,
+    "train_baseline": true,
+    "baseline_models": ["logistic_regression", "random_forest"]
+  },
+  "data": {
+    "data_path": "data/HTRU_2.csv",
+    "test_size": 0.2,
+    "normalize": true,
+    "class_weight_smoothing": 1
+  },
+  "paths": {
+    "model_save_path": "models/model_weights.pth",
+    "scaler_params_path": "models/scaler_params.json",
+    "history_save_path": "models/training_history.json",
+    "baseline_results_path": "models/baseline_results.json"
+  }
+}
